@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>cricbet99 — Free Prediction Game</title>
+  <meta name="description" content="Free, points-only cricket prediction game. No money, no prizes. Mobile-first." />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:,">
+  <style>
+  :root{--bg:#0f172a;--card:#0b1220;--accent:#ef4444;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:linear-gradient(180deg,var(--bg),#071024);color:#e6eef8;-webkit-font-smoothing:antialiased}
+  header{padding:18px 16px;display:flex;gap:12px;align-items:center}
+  .brand{display:flex;flex-direction:column}
+  .brand h1{margin:0;font-size:20px;letter-spacing:0.3px}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+  main{padding:12px}
+  .card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+  nav{display:flex;gap:8px;overflow:auto;padding:8px}
+  .btn{padding:10px 12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);font-weight:600;font-size:14px;color:#fff}
+  iframe{width:100%;border:0;border-radius:10px}
+  .muted{color:var(--muted);font-size:13px}
+  .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#ef4444,#fb923c);display:flex;align-items:center;justify-content:center;font-weight:800;color:#081122}
+  footer{padding:14px;text-align:center;font-size:13px;color:var(--muted)}
+  .small{font-size:12px}
+  .center{display:flex;justify-content:center}
+  .admin-link{display:block;text-align:right;color:var(--muted);font-size:13px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">C</div>
+    <div class="brand">
+      <h1>cricbet99 (Points Only)</h1>
+      <p class="muted">Free prediction game — toss & match picks. No money.</p>
+    </div>
+  </header>
+  <main>
+    <nav>
+      <button class="btn" data-tab="home">Home</button>
+      <button class="btn" data-tab="pick">Make Picks</button>
+      <button class="btn" data-tab="leader">Leaderboard</button>
+      <button class="btn" data-tab="matches">Matches</button>
+      <button class="btn" data-tab="rules">Rules</button>
+    </nav>
+
+    <section id="home" class="card tab">
+      <h2 style="margin-top:0">Welcome — How to play</h2>
+      <p class="muted">This is a free, mobile-first prediction game where users predict the toss winner and the match winner. All scoring is points-only — no money, no prizes. Use the "Make Picks" tab to submit your predictions.</p>
+    </section>
+
+    <section id="pick" class="card tab" style="display:none">
+      <h3 style="margin-top:0">Make your picks</h3>
+      <p class="muted">Fill your nickname and predictions in the form below. Works on mobile.</p>
+      <div class="center" style="margin-top:8px">
+        <!-- Demo Google Form embed -->
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd0DemoFormEmbed/viewform?embedded=true" height="650" title="Make Picks (Google Form)">Loading…</iframe>
+      </div>
+    </section>
+
+    <section id="leader" class="card tab" style="display:none">
+      <h3 style="margin-top:0">Leaderboard</h3>
+      <p class="muted">Live leaderboard (demo). Replace with your Google Sheets publish link.</p>
+      <!-- Demo Google Sheet embed -->
+      <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vDemoSheetPub/pubhtml?widget=true&amp;headers=false" height="420" title="Leaderboard">Loading…</iframe>
+    </section>
+
+    <section id="matches" class="card tab" style="display:none">
+      <h3 style="margin-top:0">Matches</h3>
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr class="muted small"><th style="text-align:left;padding:8px">Date</th><th style="text-align:left;padding:8px">Match</th></tr>
+        </thead>
+        <tbody class="small">
+          <tr><td style="padding:8px">2025-09-01</td><td style="padding:8px">London Spirit (W) v Trent Rockets (W)</td></tr>
+          <tr><td style="padding:8px">2025-09-05</td><td style="padding:8px">India v Pakistan</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="rules" class="card tab" style="display:none">
+      <h3 style="margin-top:0">Rules & Terms</h3>
+      <ul class="muted small">
+        <li>This is a free, points-only prediction game — no exchange of money, no cash prizes.</li>
+        <li>Players must be 18+ by participating.</li>
+        <li>Decisions by the admin are final.</li>
+        <li>Respect other players — abuse or spam may lead to removal.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="small muted">Built from the free cricbet99 template — points only. To go real-money you must consult local law and obtain licenses.</div>
+  </footer>
+
+  <script>
+    // Tab navigation
+    document.querySelectorAll('nav .btn').forEach(b=>b.addEventListener('click', e=>{
+      const tab = b.dataset.tab;
+      document.querySelectorAll('.tab').forEach(t=>t.style.display='none');
+      document.getElementById(tab).style.display='block';
+      window.scrollTo(0,0);
+    }));
+  </script>
+</body>
+</html>
